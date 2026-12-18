@@ -1,0 +1,7 @@
+# Local exercise file (TP 12): simulates a broken release. Do not commit.
+# Use it on top of the release configuration:
+#   docker compose -f compose.release.yaml -f compose.incident.yaml up -d --force-recreate
+services:
+  api:
+    image: taskboard:1.0.2
+    command: ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "8000"]
