@@ -39,6 +39,9 @@ def version():
 def list_tasks():
     return store.list()
 
+@app.get("/about", tags=["system"])
+def about():
+    return {"description": "API de gestion de tâches", "team": "Binôme A-B"}
 
 @app.get("/tasks/{task_id}", response_model=Task, tags=["tasks"])
 def get_task(task_id: int):
@@ -75,3 +78,10 @@ def delete_task(task_id: int):
     if not store.delete(task_id):
         raise _not_found(task_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@app.get("/about")
+def about():
+    return {
+        "description": "API de gestion de tâches",
+        "team": "Binôme A-B",
+    }

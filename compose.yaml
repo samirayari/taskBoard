@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: taskboard:dev
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      APP_NAME: TaskBoard
+      APP_VERSION: "1.0.0"

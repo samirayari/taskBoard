@@ -392,3 +392,35 @@ The hook is not enabled in this clone. Activate the virtual environment and run 
 
 **`pre-commit: command not found`**
 The virtual environment is not active, or the dependencies are not installed (see sections 2 and 3).
+
+## Règle de collaboration
+Avant de fusionner : vérifier la modification.
+
+
+## Lancer TaskBoard avec Docker Compose
+
+### Prérequis
+- Docker Desktop (ou Docker Engine) avec le plugin Compose : `docker compose version` doit répondre.
+- Le port 8080 de la machine doit être libre.
+
+### Lancement
+Depuis la racine du projet (là où se trouvent `compose.yaml` et le `Dockerfile`) :
+
+```bash
+docker compose up -d --build
+```
+
+L'API est alors disponible sur `http://localhost:8080` (`/health`, `/version`, `/tasks`).
+
+### Documentation de l'API
+La documentation interactive (Swagger UI) est sur : http://localhost:8080/docs
+
+### Logs et arrêt
+```bash
+docker compose logs api      # afficher les logs du service
+docker compose ps            # état du service
+docker compose down          # arrêter et supprimer le conteneur
+```
+
+### Limite : stockage en mémoire
+Les tâches sont conservées dans la mémoire vive (RAM) du processus de l'application. Elles sont perdues à chaque arrêt ou redémarrage du conteneur (`docker restart`, `docker compose down`). Aucun volume n'est configuré, car l'application n'écrit pas ses données dans un fichier : un volume ne changerait rien. Pour une persistance, il faudrait enregistrer les tâches dans un fichier ou une base de données (par exemple SQLite) placé sur un volume.
