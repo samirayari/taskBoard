@@ -46,3 +46,7 @@ class HealthResponse(BaseModel):
 class VersionResponse(BaseModel):
     name: str
     version: str
+
+class AboutResponse(BaseModel):
+    description: str
+    team: str
